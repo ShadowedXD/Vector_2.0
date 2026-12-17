@@ -1,0 +1,6 @@
+{
+  "name": "Vector",
+  "description": "Calm study focus timer, short-form video blocker, app whitelist, and study analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

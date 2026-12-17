@@ -1,0 +1,81 @@
+<resources>
+    <string name="app_name">Vector</string>
+    <string name="accessibility_service_description">Inspects on-screen video titles and short-form feeds in YouTube, Instagram, and Facebook to allow your chosen topics and exit distractions, while enforcing your Study App Whitelist during active focus sessions.</string>
+
+    <!-- Navigation -->
+    <string name="nav_focus">Focus</string>
+    <string name="nav_shield">Shield</string>
+    <string name="nav_analytics">Progress</string>
+    <string name="nav_permissions">Setup</string>
+
+    <!-- Focus Timer -->
+    <string name="focus_title">Focus</string>
+    <string name="mode_pomodoro">Pomodoro</string>
+    <string name="mode_stopwatch">Stopwatch</string>
+    <string name="phase_focus">Focus</string>
+    <string name="phase_short_break">Short Break</string>
+    <string name="phase_long_break">Long Break</string>
+    <string name="phase_stopwatch">Deep Work</string>
+    <string name="action_start">Start Focus</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop_save">Finish &amp; Save</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_skip_break">Skip Break</string>
+    <string name="label_subject_tag">Subject</string>
+    <string name="label_strict_shield">Strict App Shield</string>
+    <string name="strict_shield_subtitle">Block non-study apps during active focus</string>
+
+    <!-- Shorts, Videos & Topic Filter -->
+    <string name="shield_title">Content Shield</string>
+    <string name="shorts_section_title">Monitored Feeds &amp; Players</string>
+    <string name="shorts_section_subtitle">Scan titles &amp; descriptions across short-form feeds and YouTube videos while keeping DMs accessible.</string>
+    <string name="youtube_shorts_label">YouTube Shorts</string>
+    <string name="youtube_shorts_desc">Filter or block vertical Shorts player</string>
+    <string name="youtube_videos_label">YouTube Videos</string>
+    <string name="youtube_videos_desc">Block videos whose title or description matches blocked words</string>
+    <string name="instagram_reels_label">Instagram Reels</string>
+    <string name="instagram_reels_desc">Filter or block Reels feed; DMs stay open</string>
+    <string name="facebook_reels_label">Facebook Reels</string>
+    <string name="facebook_reels_desc">Filter or block Reels player; groups stay open</string>
+    <string name="topic_filter_title">Title &amp; Description Filter</string>
+    <string name="topic_filter_subtitle">Automatically block videos, Shorts &amp; Reels whose title or description includes any blocked topic or keyword.</string>
+    <string name="whitelist_section_title">Allowed Study Apps</string>
+    <string name="whitelist_section_subtitle">Only selected apps stay accessible when Strict App Shield is running.</string>
+    <string name="search_apps_hint">Search installed apps…</string>
+
+    <!-- Analytics -->
+    <string name="analytics_title">Progress</string>
+    <string name="streak_label">Streak</string>
+    <string name="total_hours_label">Total Focus</string>
+    <string name="sessions_label">Sessions</string>
+    <string name="weekly_chart_title">Weekly Focus Minutes</string>
+    <string name="history_title">Session Log</string>
+    <string name="empty_analytics_title">No sessions recorded</string>
+    <string name="empty_analytics_subtitle">Complete a Pomodoro or Stopwatch session to build your streak and weekly log.</string>
+
+    <!-- Blocking Overlay -->
+    <string name="overlay_blocked_title">Stay Focused</string>
+    <string name="overlay_return_study">Return to Study</string>
+    <string name="overlay_emergency_exit">Emergency Exit</string>
+    <string name="overlay_friction_title">Choose Intentionally</string>
+    <string name="overlay_friction_phrase">I choose distraction over my goal</string>
+
+    <!-- Permissions Onboarding -->
+    <string name="permissions_title">Shield Setup</string>
+    <string name="permissions_subtitle">Enable these four permissions so Vector can filter video topics, guard distracting apps, and run timers reliably.</string>
+    <string name="perm_accessibility_title">Accessibility Service</string>
+    <string name="perm_accessibility_desc">Reads on-screen video titles and captions to allow your chosen topics and exit off-topic Reels or Shorts.</string>
+    <string name="perm_usage_title">Usage Access</string>
+    <string name="perm_usage_desc">Identifies the active foreground app during strict focus sessions to enforce your Study App Whitelist.</string>
+    <string name="perm_overlay_title">Display Over Other Apps</string>
+    <string name="perm_overlay_desc">Shows the monochrome blocking screen and topic-filter alerts immediately over distracting apps.</string>
+    <string name="perm_notifications_title">Notifications</string>
+    <string name="perm_notifications_desc">Keeps your live focus timer running in the background and alerts you when intervals complete.</string>
+    <string name="perm_granted">Active</string>
+    <string name="perm_grant">Enable</string>
+
+    <!-- Notification Channel -->
+    <string name="notif_channel_timer">Focus Timer</string>
+    <string name="notif_channel_alerts">Focus Alerts</string>
+</resources>

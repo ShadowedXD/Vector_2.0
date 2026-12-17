@@ -1,0 +1,235 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isStringList(val, maxItems) {
+      return val is list &&
+             val.size() <= maxItems &&
+             (val.size() == 0 || val[0] is string);
+    }
+
+    function isValidPreferences(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() <= 128 &&
+             data.blockYouTubeShorts is bool &&
+             data.blockYouTubeVideos is bool &&
+             data.blockInstagramReels is bool &&
+             data.blockFacebookReels is bool &&
+             data.keywordFilterEnabled is bool &&
+             data.blockAllShortsWhenFilterOff is bool &&
+             isStringList(data.blockedTopics, 12) &&
+             isStringList(data.customBlockKeywords, 100) &&
+             isStringList(data.customAllowKeywords, 100) &&
+             data.strictShieldEnabled is bool &&
+             isStringList(data.whitelistedPackages, 250) &&
+             isStringList(data.whitelistedDomains, 250) &&
+             isStringList(data.blockedDomains, 250) &&
+             data.pomodoroFocusMinutes is int &&
+             data.pomodoroFocusMinutes >= 5 &&
+             data.pomodoroFocusMinutes <= 120 &&
+             data.pomodoroShortBreakMinutes is int &&
+             data.pomodoroShortBreakMinutes >= 1 &&
+             data.pomodoroShortBreakMinutes <= 30 &&
+             data.pomodoroLongBreakMinutes is int &&
+             data.pomodoroLongBreakMinutes >= 5 &&
+             data.pomodoroLongBreakMinutes <= 60 &&
+             data.selectedSubjectTag is string &&
+             data.selectedSubjectTag.size() >= 1 &&
+             data.selectedSubjectTag.size() <= 40 &&
+             data.shortsBlockedCount is int &&
+             data.shortsBlockedCount >= 0 &&
+             data.darkThemeEnabled is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidStudySession(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() <= 128 &&
+             data.dateMillis is int &&
+             data.dateMillis > 0 &&
+             data.durationMinutes is int &&
+             data.durationMinutes >= 1 &&
+             data.durationMinutes <= 1440 &&
+             data.modeType is string &&
+             data.modeType in ['POMODORO', 'STOPWATCH'] &&
+             data.subjectTag is string &&
+             data.subjectTag.size() >= 1 &&
+             data.subjectTag.size() <= 40 &&
+             data.completed is bool &&
+             data.platform is string &&
+             data.platform in ['ANDROID', 'DESKTOP'] &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    function isValidActiveTimerState(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.userId.size() <= 128 &&
+             data.mode is string &&
+             data.mode in ['POMODORO', 'STOPWATCH'] &&
+             data.phase is string &&
+             data.phase in ['FOCUS', 'SHORT_BREAK', 'LONG_BREAK'] &&
+             data.runState is string &&
+             data.runState in ['IDLE', 'RUNNING', 'PAUSED'] &&
+             data.remainingSeconds is int &&
+             data.remainingSeconds >= 0 &&
+             data.remainingSeconds <= 86400 &&
+             data.elapsedSeconds is int &&
+             data.elapsedSeconds >= 0 &&
+             data.elapsedSeconds <= 86400 &&
+             data.subjectTag is string &&
+             data.subjectTag.size() >= 1 &&
+             data.subjectTag.size() <= 40 &&
+             data.strictShieldEnabled is bool &&
+             data.platform is string &&
+             data.platform in ['ANDROID', 'DESKTOP'] &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/profile/{docId} {
+      allow get: if isOwner(userId) && isValidId(docId) && docId == 'preferences';
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       docId == 'preferences' &&
+                       incoming().keys().hasAll([
+                         'userId', 'blockYouTubeShorts', 'blockYouTubeVideos',
+                         'blockInstagramReels', 'blockFacebookReels', 'keywordFilterEnabled',
+                         'blockAllShortsWhenFilterOff', 'blockedTopics', 'customBlockKeywords',
+                         'customAllowKeywords', 'strictShieldEnabled', 'whitelistedPackages',
+                         'whitelistedDomains', 'blockedDomains', 'pomodoroFocusMinutes',
+                         'pomodoroShortBreakMinutes', 'pomodoroLongBreakMinutes',
+                         'selectedSubjectTag', 'shortsBlockedCount', 'darkThemeEnabled',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'blockYouTubeShorts', 'blockYouTubeVideos',
+                         'blockInstagramReels', 'blockFacebookReels', 'keywordFilterEnabled',
+                         'blockAllShortsWhenFilterOff', 'blockedTopics', 'customBlockKeywords',
+                         'customAllowKeywords', 'strictShieldEnabled', 'whitelistedPackages',
+                         'whitelistedDomains', 'blockedDomains', 'pomodoroFocusMinutes',
+                         'pomodoroShortBreakMinutes', 'pomodoroLongBreakMinutes',
+                         'selectedSubjectTag', 'shortsBlockedCount', 'darkThemeEnabled',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       docId == 'preferences' &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidPreferences(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'blockYouTubeShorts', 'blockYouTubeVideos', 'blockInstagramReels',
+                         'blockFacebookReels', 'keywordFilterEnabled', 'blockAllShortsWhenFilterOff',
+                         'blockedTopics', 'customBlockKeywords', 'customAllowKeywords',
+                         'strictShieldEnabled', 'whitelistedPackages', 'whitelistedDomains',
+                         'blockedDomains', 'pomodoroFocusMinutes', 'pomodoroShortBreakMinutes',
+                         'pomodoroLongBreakMinutes', 'selectedSubjectTag', 'shortsBlockedCount',
+                         'darkThemeEnabled', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(docId) && docId == 'preferences';
+    }
+
+    match /users/{userId}/sessions/{sessionId} {
+      allow get: if isOwner(userId) && isValidId(sessionId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(sessionId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'dateMillis', 'durationMinutes', 'modeType',
+                         'subjectTag', 'completed', 'platform', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'dateMillis', 'durationMinutes', 'modeType',
+                         'subjectTag', 'completed', 'platform', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidStudySession(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(sessionId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidStudySession(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'durationMinutes', 'subjectTag', 'completed', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(sessionId);
+    }
+
+    match /users/{userId}/runtime/{docId} {
+      allow get: if isOwner(userId) && isValidId(docId) && docId == 'activeTimer';
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       docId == 'activeTimer' &&
+                       incoming().keys().hasAll([
+                         'userId', 'mode', 'phase', 'runState', 'remainingSeconds',
+                         'elapsedSeconds', 'subjectTag', 'strictShieldEnabled',
+                         'platform', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'mode', 'phase', 'runState', 'remainingSeconds',
+                         'elapsedSeconds', 'subjectTag', 'strictShieldEnabled',
+                         'platform', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidActiveTimerState(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(docId) &&
+                       docId == 'activeTimer' &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidActiveTimerState(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'mode', 'phase', 'runState', 'remainingSeconds',
+                         'elapsedSeconds', 'subjectTag', 'strictShieldEnabled',
+                         'platform', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(docId) && docId == 'activeTimer';
+    }
+  }
+}

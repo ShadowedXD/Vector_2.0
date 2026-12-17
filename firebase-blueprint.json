@@ -1,0 +1,239 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Synced Anchor focus preferences, blocked topics, keywords, and site lists for Android and Desktop.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID"
+        },
+        "blockYouTubeShorts": {
+          "type": "boolean"
+        },
+        "blockYouTubeVideos": {
+          "type": "boolean"
+        },
+        "blockInstagramReels": {
+          "type": "boolean"
+        },
+        "blockFacebookReels": {
+          "type": "boolean"
+        },
+        "keywordFilterEnabled": {
+          "type": "boolean"
+        },
+        "blockAllShortsWhenFilterOff": {
+          "type": "boolean"
+        },
+        "blockedTopics": {
+          "type": "array",
+          "description": "BlockedTopic enum names"
+        },
+        "customBlockKeywords": {
+          "type": "array"
+        },
+        "customAllowKeywords": {
+          "type": "array"
+        },
+        "strictShieldEnabled": {
+          "type": "boolean"
+        },
+        "whitelistedPackages": {
+          "type": "array"
+        },
+        "whitelistedDomains": {
+          "type": "array"
+        },
+        "blockedDomains": {
+          "type": "array"
+        },
+        "pomodoroFocusMinutes": {
+          "type": "integer"
+        },
+        "pomodoroShortBreakMinutes": {
+          "type": "integer"
+        },
+        "pomodoroLongBreakMinutes": {
+          "type": "integer"
+        },
+        "selectedSubjectTag": {
+          "type": "string"
+        },
+        "shortsBlockedCount": {
+          "type": "integer"
+        },
+        "darkThemeEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "blockYouTubeShorts",
+        "blockYouTubeVideos",
+        "blockInstagramReels",
+        "blockFacebookReels",
+        "keywordFilterEnabled",
+        "blockAllShortsWhenFilterOff",
+        "blockedTopics",
+        "customBlockKeywords",
+        "customAllowKeywords",
+        "strictShieldEnabled",
+        "whitelistedPackages",
+        "whitelistedDomains",
+        "blockedDomains",
+        "pomodoroFocusMinutes",
+        "pomodoroShortBreakMinutes",
+        "pomodoroLongBreakMinutes",
+        "selectedSubjectTag",
+        "shortsBlockedCount",
+        "darkThemeEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "Completed or saved study session synced across Android and Desktop.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "dateMillis": {
+          "type": "integer"
+        },
+        "durationMinutes": {
+          "type": "integer"
+        },
+        "modeType": {
+          "type": "string",
+          "enum": ["POMODORO", "STOPWATCH"]
+        },
+        "subjectTag": {
+          "type": "string"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["ANDROID", "DESKTOP"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "dateMillis",
+        "durationMinutes",
+        "modeType",
+        "subjectTag",
+        "completed",
+        "platform",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActiveTimerState": {
+      "title": "ActiveTimerState",
+      "description": "Live focus session state synced between Android and Desktop.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["POMODORO", "STOPWATCH"]
+        },
+        "phase": {
+          "type": "string",
+          "enum": ["FOCUS", "SHORT_BREAK", "LONG_BREAK"]
+        },
+        "runState": {
+          "type": "string",
+          "enum": ["IDLE", "RUNNING", "PAUSED"]
+        },
+        "remainingSeconds": {
+          "type": "integer"
+        },
+        "elapsedSeconds": {
+          "type": "integer"
+        },
+        "subjectTag": {
+          "type": "string"
+        },
+        "strictShieldEnabled": {
+          "type": "boolean"
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["ANDROID", "DESKTOP"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "mode",
+        "phase",
+        "runState",
+        "remainingSeconds",
+        "elapsedSeconds",
+        "subjectTag",
+        "strictShieldEnabled",
+        "platform",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/profile/{docId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "Per-user synced Anchor preferences, blocklists, and site rules (docId = preferences)."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/StudySession"
+      },
+      "description": "Per-user study session history synced across Android and Desktop."
+    },
+    "/users/{userId}/runtime/{docId}": {
+      "schema": {
+        "$ref": "#/entities/ActiveTimerState"
+      },
+      "description": "Per-user live timer state synced between Android and Desktop (docId = activeTimer)."
+    }
+  }
+}
